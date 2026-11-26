@@ -1,66 +1,290 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ثبت‌نام اعتکاف دانش‌آموزی</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{--green:#145b45;--deep:#0b392e;--gold:#d6ad5c;--cream:#fbfaf5;--ink:#20352e;--muted:#718078}
-*{box-sizing:border-box}
-html{width:100%;min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;width:100%;min-height:100vh;font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.9;overflow-x:hidden}
-img,svg{max-width:100%;height:auto}
-input,select,textarea,button{max-width:100%;min-width:0}
-.hero{background:radial-gradient(circle at 15% 20%,#2b8061 0,transparent 28%),linear-gradient(135deg,var(--deep),var(--green));color:white;padding:64px 20px 76px;text-align:center;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff22;border-radius:50%;top:-210px;right:-80px;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}
-.moon{font-size:38px;color:#f0d58f;margin-bottom:8px}.eyebrow{color:#e8d39e;font-size:13px;letter-spacing:1px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.5;margin:8px 0 10px;font-weight:800}
-.hero p{max-width:600px;margin:0 auto;color:#e5eee9}
-.pill{display:inline-block;margin-top:22px;border:1px solid #ffffff55;border-radius:30px;padding:5px 18px;color:#f5e8c7;font-size:13px}
-main{width:min(100% - 36px,850px);max-width:850px;margin:-34px auto 60px;padding:0;position:relative}
-.card{background:white;border:1px solid #e9eee9;border-radius:22px;box-shadow:0 16px 50px #173d2b12;padding:clamp(20px,4vw,38px)}
-.intro{text-align:center;margin-bottom:28px}.intro h2{margin:0;color:var(--green);font-size:23px}.intro p{margin:5px 0 0;color:var(--muted);font-size:14px}
-.section{margin-top:28px}.section-title{display:flex;align-items:center;gap:10px;color:var(--green);font-weight:800;margin-bottom:15px;font-size:17px}
-.num{width:30px;height:30px;border-radius:10px;background:#eaf3ed;color:var(--green);display:grid;place-items:center;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.field{display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}label{font-size:13px;font-weight:600;color:#40564c}
-input,select,textarea{font:inherit;font-size:14px;color:var(--ink);width:100%;border:1px solid #dce5de;border-radius:11px;padding:11px 13px;background:#fcfdfb;outline:none;transition:.2s}
-input:focus,select:focus,textarea:focus{border-color:#4e9274;box-shadow:0 0 0 3px #4e92741a}
-textarea{min-height:85px;resize:vertical}.hint{font-size:11px;color:var(--muted);font-weight:400}
-.choice{display:flex;gap:18px;flex-wrap:wrap;padding:8px 0}.choice label{font-weight:400;display:flex;align-items:center;gap:7px}.choice input{width:auto;accent-color:var(--green)}
-.consent{background:#f5f8f4;border:1px solid #e1ebe2;padding:14px;border-radius:13px;margin-top:22px;font-size:13px}.consent label{display:flex;gap:10px;align-items:flex-start;font-weight:500}.consent input{width:auto;margin-top:7px;accent-color:var(--green)}
-button{width:100%;margin-top:22px;border:0;border-radius:13px;background:linear-gradient(110deg,var(--green),#247657);color:white;padding:14px;font:700 16px 'Vazirmatn',sans-serif;cursor:pointer;box-shadow:0 8px 20px #145b4528;transition:.2s}
-button:hover{transform:translateY(-1px);filter:brightness(1.06)}
-#success{display:none;margin-top:18px;background:#eaf6ee;border:1px solid #c9e6d1;color:#205b39;border-radius:12px;padding:14px;text-align:center;font-size:14px}
-footer{text-align:center;color:#8a978f;font-size:12px;padding:0 15px 30px}
-.notice{font-size:12px;color:#718078;background:#fff9e9;border:1px solid #f0e4c5;padding:12px;border-radius:12px;margin-top:15px}
-@media (min-width: 1100px){
-  .hero{padding:76px 24px 88px}
-  main{width:min(100% - 64px,900px);margin-top:-42px}
-  .card{padding:42px}
+
+:root {
+  --green:#145b45;
+  --deep:#0b392e;
+  --gold:#d6ad5c;
+  --cream:#fbfaf5;
+  --ink:#20352e;
+  --muted:#718078;
 }
-@media (max-width: 700px){
-  .hero{padding:48px 18px 65px}
-  main{width:calc(100% - 28px);margin:-30px auto 42px}
-  .card{padding:22px 18px;border-radius:18px}
-  .grid{grid-template-columns:1fr;gap:13px}
-  .full{grid-column:auto}
-  h1{font-size:clamp(26px,7vw,36px)}
+
+* {box-sizing:border-box}
+
+html {
+  width:100%;
+  min-width:320px;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
-@media (max-width: 380px){
-  main{width:calc(100% - 20px)}
-  .card{padding:18px 13px}
-  .hero{padding-inline:14px}
-  input,select,textarea{font-size:16px}
-  button{font-size:15px;padding:13px 10px}
+
+body {
+  margin:0;
+  width:100%;
+  min-height:100vh;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.9;
+  overflow-x:hidden;
 }
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+
+img,svg {max-width:100%;height:auto}
+input,select,textarea,button {max-width:100%;min-width:0}
+
+.hero {
+  background:
+    radial-gradient(circle at 15% 20%,#2b8061 0,transparent 28%),
+    linear-gradient(135deg,var(--deep),var(--green));
+  color:white;
+  padding:64px 20px 76px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:360px;
+  height:360px;
+  border:1px solid #ffffff22;
+  border-radius:50%;
+  top:-210px;
+  right:-80px;
+  box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08;
+}
+
+.moon {font-size:38px;color:#f0d58f;margin-bottom:8px}
+.eyebrow {color:#e8d39e;font-size:13px;letter-spacing:1px}
+
+h1 {
+  font-size:clamp(28px,5vw,44px);
+  line-height:1.5;
+  margin:8px 0 10px;
+  font-weight:800;
+}
+
+.hero p {max-width:600px;margin:0 auto;color:#e5eee9}
+
+.pill {
+  display:inline-block;
+  margin-top:22px;
+  border:1px solid #ffffff55;
+  border-radius:30px;
+  padding:5px 18px;
+  color:#f5e8c7;
+  font-size:13px;
+}
+
+main {
+  width:min(100% - 36px,850px);
+  max-width:850px;
+  margin:-34px auto 60px;
+  padding:0;
+  position:relative;
+}
+
+.card {
+  background:white;
+  border:1px solid #e9eee9;
+  border-radius:22px;
+  box-shadow:0 16px 50px #173d2b12;
+  padding:clamp(20px,4vw,38px);
+}
+
+.intro {text-align:center;margin-bottom:28px}
+.intro h2 {margin:0;color:var(--green);font-size:23px}
+.intro p {margin:5px 0 0;color:var(--muted);font-size:14px}
+
+.section {margin-top:28px}
+
+.section-title {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--green);
+  font-weight:800;
+  margin-bottom:15px;
+  font-size:17px;
+}
+
+.num {
+  width:30px;
+  height:30px;
+  border-radius:10px;
+  background:#eaf3ed;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-size:14px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.field {display:flex;flex-direction:column;gap:6px}
+.full {grid-column:1/-1}
+
+label {font-size:13px;font-weight:600;color:#40564c}
+
+input,select,textarea {
+  font:inherit;
+  font-size:14px;
+  color:var(--ink);
+  width:100%;
+  border:1px solid #dce5de;
+  border-radius:11px;
+  padding:11px 13px;
+  background:#fcfdfb;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:#4e9274;
+  box-shadow:0 0 0 3px #4e92741a;
+}
+
+textarea {min-height:85px;resize:vertical}
+.hint {font-size:11px;color:var(--muted);font-weight:400}
+
+.choice {display:flex;gap:18px;flex-wrap:wrap;padding:8px 0}
+
+.choice label {
+  font-weight:400;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.choice input {width:auto;accent-color:var(--green)}
+
+.consent {
+  background:#f5f8f4;
+  border:1px solid #e1ebe2;
+  padding:14px;
+  border-radius:13px;
+  margin-top:22px;
+  font-size:13px;
+}
+
+.consent label {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-weight:500;
+}
+
+.consent input {
+  width:auto;
+  margin-top:7px;
+  accent-color:var(--green);
+}
+
+button {
+  width:100%;
+  margin-top:22px;
+  border:0;
+  border-radius:13px;
+  background:linear-gradient(110deg,var(--green),#247657);
+  color:white;
+  padding:14px;
+  font:700 16px 'Vazirmatn',sans-serif;
+  cursor:pointer;
+  box-shadow:0 8px 20px #145b4528;
+  transition:.2s;
+}
+
+button:hover {transform:translateY(-1px);filter:brightness(1.06)}
+
+button:disabled {
+  opacity:.65;
+  cursor:wait;
+  transform:none;
+}
+
+#success {
+  display:none;
+  margin-top:18px;
+  background:#eaf6ee;
+  border:1px solid #c9e6d1;
+  color:#205b39;
+  border-radius:12px;
+  padding:14px;
+  text-align:center;
+  font-size:14px;
+}
+
+#success.error {
+  background:#fff0ef;
+  border-color:#f0cccc;
+  color:#9b2929;
+}
+
+footer {
+  text-align:center;
+  color:#8a978f;
+  font-size:12px;
+  padding:0 15px 30px;
+}
+
+.notice {
+  font-size:12px;
+  color:#718078;
+  background:#fff9e9;
+  border:1px solid #f0e4c5;
+  padding:12px;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+@media (min-width:1100px) {
+  .hero {padding:76px 24px 88px}
+  main {width:min(100% - 64px,900px);margin-top:-42px}
+  .card {padding:42px}
+}
+
+@media (max-width:700px) {
+  .hero {padding:48px 18px 65px}
+  main {width:calc(100% - 28px);margin:-30px auto 42px}
+  .card {padding:22px 18px;border-radius:18px}
+  .grid {grid-template-columns:1fr;gap:13px}
+  .full {grid-column:auto}
+  h1 {font-size:clamp(26px,7vw,36px)}
+}
+
+@media (max-width:380px) {
+  main {width:calc(100% - 20px)}
+  .card {padding:18px 13px}
+  .hero {padding-inline:14px}
+  input,select,textarea {font-size:16px}
+  button {font-size:15px;padding:13px 10px}
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header class="hero">
   <div class="moon">☾</div>
   <div class="eyebrow">خلوتی برای نزدیک‌تر شدن</div>
@@ -68,55 +292,245 @@ footer{text-align:center;color:#8a978f;font-size:12px;padding:0 15px 30px}
   <p>سه روز فرصت برای آرامش، خودشناسی، رفاقت‌های خوب و گفت‌وگو با خدا</p>
   <div class="pill">به جمع معتکفان نوجوان خوش آمدی</div>
 </header>
+
 <main>
 <section class="card">
+
   <div class="intro">
     <h2>فرم ثبت‌نام</h2>
     <p>لطفاً اطلاعات زیر را با دقت تکمیل کنید.</p>
   </div>
-  <form id="registration" name="registration" method="POST" action="/success.html"
-          data-netlify="true" netlify-honeypot="bot-field">
-     <input type="hidden" name="form-name" value="registration">
-     <p hidden><label>این قسمت را خالی بگذارید: <input name="bot-field"></label></p>
+
+  <form id="registration">
+
     <div class="section">
-      <div class="section-title"><span class="num">۱</span> مشخصات دانش‌آموز</div>
+      <div class="section-title">
+        <span class="num">۱</span>
+        مشخصات دانش‌آموز
+      </div>
+
       <div class="grid">
-        <div class="field"><label for="name">نام و نام خانوادگی *</label><input id="name" name="name" required placeholder="نام کامل"></div>
-        <div class="field"><label for="grade">پایه تحصیلی *</label><select id="grade" name="grade" required><option value="">انتخاب کنید</option><option>هفتم</option><option>هشتم</option><option>نهم</option><option>دهم</option><option>یازدهم</option><option>دوازدهم</option><option>سایر</option></select></div>
-        <div class="field"><label for="school">نام مدرسه</label><input id="school" name="school" placeholder="نام مدرسه"></div>
-        <div class="field"><label for="studentPhone">شماره تماس دانش‌آموز <span class="hint">(در صورت داشتن)</span></label><input id="studentPhone" name="studentPhone" type="tel" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+
+        <div class="field">
+          <label for="name">نام و نام خانوادگی *</label>
+          <input id="name" name="name" required placeholder="نام کامل">
+        </div>
+
+        <div class="field">
+          <label for="grade">پایه تحصیلی *</label>
+          <select id="grade" name="grade" required>
+            <option value="">انتخاب کنید</option>
+            <option>هفتم</option>
+            <option>هشتم</option>
+            <option>نهم</option>
+            <option>دهم</option>
+            <option>یازدهم</option>
+            <option>دوازدهم</option>
+            <option>سایر</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="school">نام مدرسه</label>
+          <input id="school" name="school" placeholder="نام مدرسه">
+        </div>
+
+        <div class="field">
+          <label for="studentPhone">
+            شماره تماس دانش‌آموز
+            <span class="hint">(در صورت داشتن)</span>
+          </label>
+          <input id="studentPhone" name="studentPhone" type="tel"
+                 inputmode="tel" placeholder="09xxxxxxxxx">
+        </div>
+
       </div>
     </div>
+
     <div class="section">
-      <div class="section-title"><span class="num">۲</span> اطلاعات والدین یا سرپرست</div>
+      <div class="section-title">
+        <span class="num">۲</span>
+        اطلاعات والدین یا سرپرست
+      </div>
+
       <div class="grid">
-        <div class="field"><label for="guardian">نام و نام خانوادگی والد/سرپرست *</label><input id="guardian" name="guardian" required placeholder="نام کامل"></div>
-        <div class="field"><label for="guardianPhone">شماره تماس والد/سرپرست *</label><input id="guardianPhone" name="guardianPhone" type="tel" inputmode="tel" required placeholder="09xxxxxxxxx"></div>
-        <div class="field full"><label for="emergency">شماره تماس اضطراری جایگزین <span class="hint">(اختیاری)</span></label><input id="emergency" name="emergency" type="tel" inputmode="tel" placeholder="09xxxxxxxxx"></div>
+
+        <div class="field">
+          <label for="guardian">نام و نام خانوادگی والد/سرپرست *</label>
+          <input id="guardian" name="guardian" required placeholder="نام کامل">
+        </div>
+
+        <div class="field">
+          <label for="guardianPhone">شماره تماس والد/سرپرست *</label>
+          <input id="guardianPhone" name="guardianPhone" type="tel"
+                 inputmode="tel" required placeholder="09xxxxxxxxx">
+        </div>
+
+        <div class="field full">
+          <label for="emergency">
+            شماره تماس اضطراری جایگزین
+            <span class="hint">(اختیاری)</span>
+          </label>
+          <input id="emergency" name="emergency" type="tel"
+                 inputmode="tel" placeholder="09xxxxxxxxx">
+        </div>
+
       </div>
     </div>
+
     <div class="section">
-      <div class="section-title"><span class="num">۳</span> سابقه و شرایط حضور</div>
+      <div class="section-title">
+        <span class="num">۳</span>
+        سابقه و شرایط حضور
+      </div>
+
       <div class="grid">
-        <div class="field"><label>آیا قبلاً در اعتکاف شرکت کرده‌اید؟</label><div class="choice"><label><input type="radio" name="experience" value="بله"> بله</label><label><input type="radio" name="experience" value="خیر" checked> خیر</label></div></div>
-        <div class="field"><label>شرط حضور</label><div style="background:#eaf3ed;border:1px solid #d5e7d9;border-radius:11px;padding:12px;color:#145b45;font-size:14px;font-weight:700">حضور در تمام سه روز اعتکاف الزامی است.</div></div>
-        <div class="field full"><label for="health">بیماری، حساسیت یا داروی ضروری <span class="hint">(در صورت وجود؛ اختیاری)</span></label><textarea id="health" name="health" placeholder="فقط مواردی را بنویسید که مسئولان برای حفظ سلامت دانش‌آموز باید بدانند."></textarea></div>
-        <div class="field full"><label for="notes">توضیحات یا نیازهای خاص <span class="hint">(اختیاری)</span></label><textarea id="notes" name="notes" placeholder="هر نکته‌ای که لازم است مسئولان بدانند..."></textarea></div>
+
+        <div class="field">
+          <label>آیا قبلاً در اعتکاف شرکت کرده‌اید؟</label>
+          <div class="choice">
+            <label>
+              <input type="radio" name="experience" value="بله">
+              بله
+            </label>
+            <label>
+              <input type="radio" name="experience" value="خیر" checked>
+              خیر
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>شرط حضور</label>
+          <div style="background:#eaf3ed;border:1px solid #d5e7d9;border-radius:11px;padding:12px;color:#145b45;font-size:14px;font-weight:700">
+            حضور در تمام سه روز اعتکاف الزامی است.
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="health">
+            بیماری، حساسیت یا داروی ضروری
+            <span class="hint">(در صورت وجود؛ اختیاری)</span>
+          </label>
+          <textarea id="health" name="health"
+            placeholder="فقط موارد ضروری برای حفظ سلامت دانش‌آموز را بنویسید."></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="notes">
+            توضیحات یا نیازهای خاص
+            <span class="hint">(اختیاری)</span>
+          </label>
+          <textarea id="notes" name="notes"
+            placeholder="هر نکته‌ای که لازم است مسئولان بدانند..."></textarea>
+        </div>
+
       </div>
     </div>
+
     <div class="consent">
-      <label><input type="checkbox" id="studentCommitment" name="studentCommitment" value="بله" required><span>متعهد می‌شوم در تمام سه روز اعتکاف حضور داشته باشم و با آگاهی از الزامی بودن حضور سه‌روزه ثبت‌نام می‌کنم. *</span></label>
+
+      <label>
+        <input type="checkbox" id="studentCommitment"
+               name="studentCommitment" value="بله" required>
+        <span>
+          متعهد می‌شوم در تمام سه روز اعتکاف حضور داشته باشم و با آگاهی
+          از الزامی بودن حضور سه‌روزه ثبت‌نام می‌کنم. *
+        </span>
+      </label>
+
       <div style="height:10px"></div>
-      <label><input type="checkbox" id="consent" name="parentConsent" value="بله" required><span>والد یا سرپرست من از ثبت‌نام، شرط حضور در تمام سه روز و قوانین برنامه آگاه است و با شرکت من موافقت دارد. اطلاعات واردشده نیز صحیح است. *</span></label>
+
+      <label>
+        <input type="checkbox" id="consent"
+               name="parentConsent" value="بله" required>
+        <span>
+          والد یا سرپرست من از ثبت‌نام، شرط حضور در تمام سه روز و قوانین
+          برنامه آگاه است و با شرکت من موافقت دارد. اطلاعات واردشده نیز صحیح است. *
+        </span>
+      </label>
+
     </div>
-    <div class="notice">اطلاعات این فرم باید فقط در اختیار مسئولان ثبت‌نام و افراد مسئول مراقبت از دانش‌آموزان قرار بگیرد. از وارد کردن اطلاعات غیرضروری خودداری کنید.</div>
-    <button type="submit">ثبت اطلاعات</button>
-    <div id="success" role="status">اطلاعات فرم بررسی شد. برای نهایی شدن ثبت‌نام، این صفحه باید به سامانه ثبت‌نام برگزارکننده متصل شود.</div>
+
+    <div class="notice">
+      اطلاعات این فرم فقط باید در اختیار مسئولان مجاز ثبت‌نام و مراقبت
+      از دانش‌آموزان قرار بگیرد. از وارد کردن اطلاعات غیرضروری خودداری کنید.
+    </div>
+
+    <button type="submit" id="submitBtn">ثبت اطلاعات</button>
+
+    <div id="success" role="status" aria-live="polite"></div>
+
   </form>
 </section>
 </main>
+
 <footer>اعتکاف؛ فرصتی برای ساختن حالِ بهتر 🌿</footer>
-<!-- Netlify Forms handles submission after deployment. -->
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwG2eyX6Fu5A9M01jfX8qvXKgueqRx9T5og3ErHIJppb0j5W8mazZFgdk89yiqyml0XA/exec';
+
+const form = document.getElementById('registration');
+const button = document.getElementById('submitBtn');
+const message = document.getElementById('success');
+
+form.addEventListener('submit', async function(e) {
+
+  e.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  button.disabled = true;
+  button.textContent = 'در حال ارسال اطلاعات...';
+
+  message.style.display = 'none';
+  message.classList.remove('error');
+
+  const formData = new FormData(form);
+  const data = {};
+
+  formData.forEach((value, key) => {
+    data[key] = value;
+  });
+
+  // ثبت تاریخ و زمان ارسال
+  data.submissionDate = new Date().toLocaleString('fa-IR');
+
+  try {
+
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(data)
+    });
+
+    message.textContent =
+      'درخواست ارسال شد. لطفاً برای تأیید نهایی، ذخیره شدن اطلاعات را در Google Sheets بررسی کنید.';
+
+    message.style.display = 'block';
+
+    form.reset();
+
+  } catch (error) {
+
+    message.textContent =
+      'ارسال اطلاعات با مشکل مواجه شد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
+
+    message.classList.add('error');
+    message.style.display = 'block';
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = 'ثبت اطلاعات';
+
+  }
+
+});
+</script>
 
 </body>
 </html>
