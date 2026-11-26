@@ -532,5 +532,68 @@ form.addEventListener('submit', async function(e) {
 });
 </script>
 
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxwG2eyX6Fu5A9M01jfX8qvXKgueqRx9T5og3ErHIJppb0j5W8mazZFgdk89yiqyml0XA/exec';
+
+const form = document.getElementById('registration');
+const success = document.getElementById('success');
+const button = form.querySelector('button[type="submit"]');
+
+const frame = document.createElement('iframe');
+frame.name = 'registration-result';
+frame.style.display = 'none';
+document.body.appendChild(frame);
+
+let sending = false;
+
+frame.addEventListener('load', function () {
+  if (!sending) return;
+
+  sending = false;
+  button.disabled = false;
+  button.textContent = 'ثبت اطلاعات';
+
+  success.style.display = 'block';
+  success.textContent =
+    'درخواست ارسال شد. برای اطمینان از ثبت نهایی، شیت را بررسی کنید.';
+});
+
+form.addEventListener('submit', function (event) {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  button.disabled = true;
+  button.textContent = 'در حال ارسال...';
+  success.style.display = 'none';
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
+
+  let payload = form.querySelector(
+    'input[name="payload"]'
+  );
+
+  if (!payload) {
+    payload = document.createElement('input');
+    payload.type = 'hidden';
+    payload.name = 'payload';
+    form.appendChild(payload);
+  }
+
+  payload.value = JSON.stringify(data);
+
+  form.action = SCRIPT_URL;
+  form.method = 'POST';
+  form.target = frame.name;
+
+  sending = true;
+  form.submit();
+});
+</script>
+</body>
+</html>
+
 </body>
 </html>
